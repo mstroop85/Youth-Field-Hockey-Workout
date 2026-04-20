@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Field Hockey Workout – Machine Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #2d6a4f;
+    --lime: #74c69d;
+    --gold: #f4a261;
+    --dark: #1a1a2e;
+    --light: #f8f9f0;
+    --mid: #e8f0e0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--light);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--dark);
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '🏑';
+    position: absolute;
+    right: -10px;
+    top: -10px;
+    font-size: 9rem;
+    opacity: 0.08;
+    transform: rotate(20deg);
+  }
+
+  header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--lime);
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+
+  header .sub {
+    color: var(--gold);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  header p {
+    color: #aaa;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    max-width: 420px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    margin-top: 0.8rem;
+  }
+
+  main {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2rem 1.2rem 4rem;
+  }
+
+  .note-box {
+    background: var(--mid);
+    border-left: 4px solid var(--green);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 2rem;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #333;
+  }
+
+  .note-box strong { color: var(--green); }
+
+  .phase { margin-bottom: 2.5rem; }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .phase-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--lime);
+    background: var(--dark);
+    width: 2.6rem;
+    height: 2.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    flex-shrink: 0;
+    letter-spacing: 1px;
+  }
+
+  .phase-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--dark);
+    letter-spacing: 1px;
+    line-height: 1.1;
+  }
+
+  .phase-time {
+    font-size: 0.75rem;
+    color: var(--green);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .exercise-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .exercise {
+    background: white;
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    border: 1.5px solid #e0e8d8;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.8rem;
+    align-items: start;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .exercise:hover {
+    border-color: var(--lime);
+    box-shadow: 0 2px 12px rgba(45, 106, 79, 0.1);
+  }
+
+  .ex-icon { font-size: 1.5rem; padding-top: 0.1rem; }
+
+  .ex-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--dark);
+    margin-bottom: 0.15rem;
+  }
+
+  .machine-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 0.25rem;
+  }
+
+  .ex-tip {
+    font-size: 0.8rem;
+    color: #666;
+    line-height: 1.4;
+  }
+
+  .ex-sets {
+    text-align: right;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--green);
+    letter-spacing: 1px;
+    white-space: nowrap;
+    padding-top: 0.1rem;
+  }
+
+  .ex-sets span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    color: #999;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  .fh-tag {
+    display: inline-block;
+    background: #e8f5ec;
+    color: var(--green);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    margin-top: 0.3rem;
+  }
+
+  .bw-tag {
+    display: inline-block;
+    background: #fff3e0;
+    color: #c07a20;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    margin-top: 0.3rem;
+    margin-left: 0.3rem;
+  }
+
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-top: 1rem;
+  }
+
+  .day-card {
+    background: white;
+    border-radius: 10px;
+    padding: 1rem;
+    border: 1.5px solid #e0e8d8;
+  }
+
+  .day-card.active {
+    border-color: var(--lime);
+    background: linear-gradient(135deg, #f0faf5, white);
+  }
+
+  .day-card.rest { border-color: #eee; opacity: 0.7; }
+
+  .day-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    color: var(--dark);
+    letter-spacing: 1px;
+  }
+
+  .day-type {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 0.1rem;
+  }
+
+  .day-card.rest .day-type { color: #bbb; }
+
+  footer {
+    background: var(--dark);
+    color: #888;
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  footer strong { color: var(--lime); }
+
+  h2.section-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    color: var(--green);
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+    margin-top: 2.5rem;
+    border-bottom: 2px solid var(--mid);
+    padding-bottom: 0.4rem;
+  }
+
+  .weight-tip {
+    background: #fff8f0;
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #555;
+    margin-bottom: 1.2rem;
+  }
+  .weight-tip strong { color: #b86a1a; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="sub">Junior Athlete Program · Machine Edition</div>
+  <h1>Field Hockey<br>Strength & Speed</h1>
+  <p>All machines, no free weights — and still everything she needs to become the fastest, strongest player on the field.</p>
+  <div class="badge">Age 10 · YMCA Machines Only · Beginner</div>
+</header>
+
+<main>
+
+  <div class="note-box">
+    <strong>Machines are actually great for beginners.</strong> They guide movement so she learns the pattern safely, and the weight stack makes it easy to start super light and add just 5 lbs at a time. The warmup and agility work are still bodyweight — no equipment needed for those.
+  </div>
+
+  <div class="weight-tip">
+    <strong>Starting weight on every machine:</strong> Find the lightest setting, do 10 reps. If it feels like nothing, go up one peg. Stop when she has to strain or her form changes. She should finish each set feeling like she could do 2–3 more reps. That's the right weight.
+  </div>
+
+  <!-- PHASE 1: WARMUP -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">1</div>
+      <div>
+        <div class="phase-title">Dynamic Warm-Up</div>
+        <div class="phase-time">8–10 minutes · Bodyweight · Every session</div>
+      </div>
+    </div>
+    <div class="exercise-list">
+
+      <div class="exercise">
+        <div class="ex-icon">🔄</div>
+        <div>
+          <div class="ex-name">Leg Swings (forward & side)</div>
+          <div class="ex-tip">Hold a wall or machine frame for balance. Loose, controlled swing — not a kick. Opens up the hips for running.</div>
+          <span class="bw-tag">bodyweight</span>
+        </div>
+        <div class="ex-sets">10<span>each side</span></div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-icon">🚶</div>
+        <div>
+          <div class="ex-name">Walking Lunge with Torso Twist</div>
+          <div class="ex-tip">Step into lunge, twist torso toward front leg. Warms up hip flexors and the rotational movement used in field hockey passes and hits.</div>
+          <span class="bw-tag">bodyweight</span>
+          <span class="fh-tag">rotation</span>
+        </div>
+        <div class="ex-sets">10<span>each leg</span></div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-icon">🏃</div>
+        <div>
+          <div class="ex-name">High Knees + Butt Kicks</div>
+          <div class="ex-tip">One length of open floor each. Gets heart rate up and activates running muscles before the machines.</div>
+          <span class="bw-tag">bodyweight</span>
+        </div>
+        <div class="ex-sets">2×<span>each</span></div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-icon">🦁</div>
+        <div>
+          <div class="ex-name">Inchworm</div>
+          <div class="ex-tip">Stand, fold forward, walk hands to plank, walk feet in. Full-body wake-up. Use any open floor area.</div>
+          <span class="bw-tag">bodyweight</span>
+        </div>
+        <div class="ex-sets">5<span>reps</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PHASE 2: AGILITY (no equipment) -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">2</div>
+      <div>
+        <div class="phase-title">Speed & Agility</div>
+        <div class="phase-time">10 minutes · Open floor or hallway</div>
+      </div>
+    </div>
+    <div class="exercise-list">
+
+      <div class="exercise">
+        <div class="ex-icon">⚡</div>
+        <div>
+          <div class="ex-name">Broad Jumps</div>
+          <div class="ex-tip">Jump as far forward as possible, land soft with bent knees. The explosive burst she uses to beat a defender to the ball. No equipment needed.</div>
+          <span class="bw-tag">bodyweight</span>
+          <span class="fh-tag">explosive power</span>
+        </div>
+        <div class="ex-sets">3 × 5<span>reps</span></div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-icon">↔️</div>
+        <div>
+          <div class="ex-name">Lateral Shuffle (use floor tiles as markers)</div>
+          <div class="ex-tip">Pick two spots ~10 ft apart. Stay low and athletic, shuffle side-to-side, touch each spot. This IS field hockey movement — defending, receiving, dodging.</div>
+          <span class="bw-tag">bodyweight</span>
+          <span class="fh-tag">lateral speed · core drill</span>
+        </div>
+        <div class="ex-sets">3 × 30s<span>rest 30s</span></div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-icon">🐸</div>
+        <div>
+          <div class="ex-name">Squat Jumps</div>
+          <div class="ex-tip">Squat down, explode up, land quietly. Quiet landing = good knees. Builds vertical pop and leg explosiveness.</div>
+          <span class="bw-tag">bodyweight</span>
+          <span class="fh-tag">vertical power</span>
+        </div>
+        <div class="ex-sets">3 × 8<span>reps</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PHASE 3: MACHINE STRENGTH - LOWER BODY -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">3</div>
+      <div>
+        <div class="phase-title">Lower Body — Machines</div>
+        <div class="phase-time">15 minutes · Rest 60–90 sec between sets</div>
+      </div>
+    </div>
+    <div class="exercise-list">
+
+      <div class="exercise">
+        <div class="ex-icon">🦵</div>
+        <div>
+          <div class="ex-name">Leg Press</div>
+          <div class="machine-label">Machine · Seat + Foot Plate</div>
+          <div class="ex-tip">Feet shoulder-width, push plate away without locking knees at the top. This replaces the goblet squat — same movement, guided safely. Start very light (the machine itself is already resistance). Field hockey stance lives in these muscles.</div>
+          <span class="fh-tag">game-stance strength</span>
+        </div>
+        <div class="ex-sets">3 × 10<span>reps</span></div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-icon">🌁</div>
+        <div>
+          <div class="ex-name">Seated Hip Abductor Machine</div>
+          <div class="machine-label">Machine · Inner/Outer Thigh</div>
+          <div class="ex-tip">The "butterfly" machine — push knees outward against the pads. Builds the hip and glute strength that powers lateral movement and protects the knees. Critical for small, quick players who change direction constantly.</div>
+          <span class="fh-tag">lateral power · knee health</span>
+        </div>
+        <div class="ex-sets">3 × 12<span>reps</span></div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-icon">🦿</div>
+        <div>
+          <div class="ex-name">Leg Curl Machine (Seated or Lying)</div>
+          <div class="machine-label">Machine · Hamstrings</div>
+          <div class="ex-tip">Curl heels toward glutes against the pad. Strong hamstrings balance out the quads and are the #1 factor in preventing knee injuries in young female athletes. Start very light — these muscles tire quickly.</div>
+          <span class="fh-tag">injury prevention</span>
+        </div>
+        <div class="ex-sets">3 × 10<span>reps</span></div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-icon">🧍</div>
+        <div>
+          <div class="ex-name">Calf Raise Machine (or step edge)</div>
+          <div class="machine-label">Machine or Bodyweight on Step</div>
+          <div class="ex-tip">Rise onto toes, lower slowly. Strong calves help with sprinting acceleration and the quick stops and starts field hockey demands. If the machine is too big, just use the edge of a step.</div>
+          <span class="fh-tag">sprint speed</span>
+        </div>
+        <div class="ex-sets">3 × 15<span>reps</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PHASE 4: MACHINE STRENGTH - UPPER BODY -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">4</div>
+      <div>
+        <div class="phase-title">Upper Body — Machines</div>
+        <div class="phase-time">12 minutes · Rest 60 sec between sets</div>
+      </div>
+    </div>
+    <div class="exercise-list">
+
+      <div class="exercise">
+        <div class="ex-icon">💪</div>
+        <div>
+          <div class="ex-name">Seated Row Machine</div>
+          <div class="machine-label">Machine · Cable or Plate-Loaded Row</div>
+          <div class="ex-tip">Pull handles to lower ribs, squeeze shoulder blades together, return slowly. Replaces the dumbbell row. Builds the upper back and arm pulling muscles used when stick-handling and winning physical duels for the ball.</div>
+          <span class="fh-tag">stick control · upper back</span>
+        </div>
+        <div class="ex-sets">3 × 10<span>reps</span></div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-icon">🏋️</div>
+        <div>
+          <div class="ex-name">Chest Press Machine</div>
+          <div class="machine-label">Machine · Seated Chest Press</div>
+          <div class="ex-tip">Push handles forward until arms are almost straight, return slowly. Replaces push-ups for now. Shoulder and chest strength helps with hitting power and holding position when contacted by opponents. Start very light.</div>
+          <span class="fh-tag">pushing strength · hitting</span>
+        </div>
+        <div class="ex-sets">3 × 10<span>reps</span></div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-icon">🔽</div>
+        <div>
+          <div class="ex-name">Lat Pulldown Machine</div>
+          <div class="machine-label">Machine · Cable Pulldown Bar</div>
+          <div class="ex-tip">Pull the bar down to upper chest, elbows drive toward hips. Builds the lats — the big back muscles that connect arms to core. Important for powerful overhead passes and overall upper body stability.</div>
+          <span class="fh-tag">passing power · posture</span>
+        </div>
+        <div class="ex-sets">3 × 10<span>reps</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PHASE 5: CORE (bodyweight — no machine needed) -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">5</div>
+      <div>
+        <div class="phase-title">Core — Her Secret Weapon</div>
+        <div class="phase-time">10 minutes · Bodyweight on mat</div>
+      </div>
+    </div>
+
+    <div class="note-box" style="margin-bottom:1rem;">
+      Core work stays bodyweight — machines can't replicate what a plank or dead bug does for sports performance. Grab a mat from the stretching area.
+    </div>
+
+    <div class="exercise-list">
+
+      <div class="exercise">
+        <div class="ex-icon">🧱</div>
+        <div>
+          <div class="ex-name">Plank Hold</div>
+          <div class="ex-tip">Forearms or straight arms, body like a board. Core stability = stronger, more accurate hits. Start at 20 sec, build to 45+.</div>
+          <span class="bw-tag">bodyweight</span>
+          <span class="fh-tag">hitting power</span>
+        </div>
+        <div class="ex-sets">3 × 20–45s<span>rest 30s</span></div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-icon">🌀</div>
+        <div>
+          <div class="ex-name">Dead Bug</div>
+          <div class="ex-tip">Lie on back, arms up, knees at 90°. Slowly lower opposite arm & leg, return. Lower back stays completely flat. Phenomenal coordination and core strength builder.</div>
+          <span class="bw-tag">bodyweight</span>
+          <span class="fh-tag">coordination</span>
+        </div>
+        <div class="ex-sets">3 × 6<span>each side</span></div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-icon">🐦</div>
+        <div>
+          <div class="ex-name">Bird Dog</div>
+          <div class="ex-tip">Hands and knees, extend opposite arm and leg, hold 2 sec. Balance and hip stability to maintain form late in a game when she's tired.</div>
+          <span class="bw-tag">bodyweight</span>
+          <span class="fh-tag">balance</span>
+        </div>
+        <div class="ex-sets">3 × 8<span>each side</span></div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-icon">↩️</div>
+        <div>
+          <div class="ex-name">Cable Pallof Press</div>
+          <div class="machine-label">Cable Machine · Adjustable Pulley</div>
+          <div class="ex-tip">Set cable pulley to chest height, stand sideways, hold handle at chest and press straight out. Anti-rotation training — exactly what keeps her on the ball when an opponent pushes her. Most YMCAs have a cable column she can use for this.</div>
+          <span class="fh-tag">anti-rotation · field hockey #1</span>
+        </div>
+        <div class="ex-sets">3 × 8<span>each side</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PHASE 6: COOLDOWN -->
+  <div class="phase">
+    <div class="phase-header">
+      <div class="phase-num">6</div>
+      <div>
+        <div class="phase-title">Cool-Down & Stretch</div>
+        <div class="phase-time">5–8 minutes · Every session</div>
+      </div>
+    </div>
+    <div class="exercise-list">
+
+      <div class="exercise">
+        <div class="ex-icon">🦋</div>
+        <div>
+          <div class="ex-name">Seated Butterfly Stretch</div>
+          <div class="ex-tip">Feet together, knees dropped out. Hold 30 seconds. Opens inner thighs used in wide lateral strides.</div>
+        </div>
+        <div class="ex-sets">30s<span>hold</span></div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-icon">🧘</div>
+        <div>
+          <div class="ex-name">Hip Flexor Lunge Stretch</div>
+          <div class="ex-tip">Drop one knee to floor, push hips gently forward. Hip flexors do enormous work in field hockey and tighten up fast.</div>
+        </div>
+        <div class="ex-sets">30s<span>each side</span></div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-icon">🐱</div>
+        <div>
+          <div class="ex-name">Cat-Cow</div>
+          <div class="ex-tip">Hands and knees, arch back up then drop belly down. 10 slow reps. Decompresses the spine after machines and core work.</div>
+        </div>
+        <div class="ex-sets">10<span>slow reps</span></div>
+      </div>
+
+      <div class="exercise">
+        <div class="ex-icon">🙆</div>
+        <div>
+          <div class="ex-name">Child's Pose</div>
+          <div class="ex-tip">Kneel, reach arms forward, forehead down. Full back, hip, and shoulder release to finish the session right.</div>
+        </div>
+        <div class="ex-sets">45s<span>hold</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SCHEDULE -->
+  <h2 class="section-label">Weekly Schedule</h2>
+  <div class="schedule-grid">
+    <div class="day-card active">
+      <div class="day-name">Monday</div>
+      <div class="day-type">Full Workout</div>
+    </div>
+    <div class="day-card rest">
+      <div class="day-name">Tuesday</div>
+      <div class="day-type">Rest or Practice</div>
+    </div>
+    <div class="day-card active">
+      <div class="day-name">Wednesday</div>
+      <div class="day-type">Full Workout</div>
+    </div>
+    <div class="day-card rest">
+      <div class="day-name">Thursday</div>
+      <div class="day-type">Rest or Practice</div>
+    </div>
+    <div class="day-card active">
+      <div class="day-name">Friday / Sat</div>
+      <div class="day-type">Full Workout</div>
+    </div>
+    <div class="day-card rest">
+      <div class="day-name">Sunday</div>
+      <div class="day-type">Complete Rest</div>
+    </div>
+  </div>
+
+  <div class="note-box" style="margin-top: 1.5rem;">
+    <strong>Progression rule:</strong> When any machine feels easy for 2 sessions in a row, move up exactly one weight peg. Never skip pegs. Machine weight jumps can be big — form always comes before more weight.
+  </div>
+
+</main>
+
+<footer>
+  <strong>Machines = perfect for learning 🏑</strong><br>
+  The guided movement of machines means she's building perfect muscle memory for each exercise. When she turns 14 and can use free weights, she'll already have the strength base and movement patterns locked in.
+</footer>
+
+</body>
+</html>
